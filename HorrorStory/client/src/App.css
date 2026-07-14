@@ -1,0 +1,94 @@
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #030204;
+  overflow: hidden;
+}
+
+.app {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(74, 14, 78, 0.35), transparent 55%),
+    radial-gradient(ellipse 80% 60% at 90% 80%, rgba(220, 20, 60, 0.12), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 10% 90%, rgba(45, 10, 61, 0.25), transparent 45%),
+    linear-gradient(180deg, #0a0608 0%, #030204 40%, #050208 100%);
+}
+
+.app > *:not(.atmosphere) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Atmospheric layers ── */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fog-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.fog-layer::before,
+.fog-layer::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(74, 14, 78, 0.04) 20%,
+    rgba(220, 20, 60, 0.06) 40%,
+    rgba(45, 10, 61, 0.05) 60%,
+    transparent 80%
+  );
+  animation: fogDrift 28s linear infinite;
+}
+
+.fog-layer::after {
+  animation: fogDrift 40s linear infinite reverse;
+  opacity: 0.6;
+  filter: blur(40px);
+}
+
+@keyframes fogDrift {
+  0% { transform: translateX(-25%); }
+  100% { transform: translateX(0%); }
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  opacity: 0.4;
+}
+
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
